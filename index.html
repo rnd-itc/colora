@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9F4">
+<title>ألوان مشاعري 🎨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{height:100%;-webkit-text-size-adjust:100%;}
+body{min-height:100dvh;background:#FFF9F4;font-family:'Cairo',sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}
+#app{direction:rtl;min-height:100vh;min-height:100dvh;background:#FFF9F4;position:relative;overflow-x:hidden;}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;}
+.b1{width:320px;height:320px;background:rgba(255,190,120,0.22);top:-90px;right:-90px;}
+.b2{width:280px;height:280px;background:rgba(150,200,255,0.22);bottom:-70px;left:-70px;}
+.b3{width:220px;height:220px;background:rgba(200,240,200,0.18);top:38%;left:52%;}
+.screen{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:3.2rem 1.2rem 2.5rem;padding-top:max(env(safe-area-inset-top,0px),3.2rem);padding-bottom:max(env(safe-area-inset-bottom,0px),2.5rem);position:relative;z-index:2;animation:screen-in .32s ease;}
+@keyframes screen-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+#prog-bar{position:fixed;top:0;right:0;left:0;height:5px;background:rgba(0,0,0,.07);z-index:100;}
+#prog-fill{height:100%;background:linear-gradient(270deg,#F4855A,#8B5CF6);border-radius:2px 0 0 2px;transition:width .4s ease;}
+.back-row{width:100%;max-width:460px;padding:0 0 .8rem;}
+.back-btn{background:rgba(139,92,246,.1);border:none;border-radius:50px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;color:#7C3AED;cursor:pointer;padding:8px 16px;transition:background .15s,transform .1s;}
+.back-btn:active{background:rgba(139,92,246,.2);transform:scale(.97);}
+.title{font-family:'Cairo',sans-serif;font-size:clamp(24px,7vw,32px);font-weight:900;color:#1E1240;text-align:center;line-height:1.3;margin-bottom:5px;}
+.sub{font-size:clamp(14px,4vw,16px);color:#7A6AA0;text-align:center;margin-bottom:1.4rem;line-height:1.5;}
+.emo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2.5vw,12px);width:100%;max-width:460px;margin-bottom:1.1rem;}
+.emo-btn{background:#fff;border:2px solid #EBE3F8;border-radius:20px;padding:clamp(10px,3vw,16px) 4px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 3px 10px rgba(80,40,160,.09);transition:transform .15s,border-color .2s,background .15s;user-select:none;}
+.emo-btn.sel{border-color:#7C3AED;background:#F5F0FF;box-shadow:0 3px 14px rgba(124,58,237,.22);}
+.emo-btn:active{transform:scale(.94);}
+.emo-icon{font-size:clamp(28px,9vw,38px);line-height:1;}
+.emo-lbl{font-size:clamp(11px,3.4vw,14px);font-weight:700;color:#1E1240;line-height:1.3;}
+.custom-row{display:flex;gap:8px;width:100%;max-width:460px;margin-bottom:.8rem;}
+.custom-inp{flex:1;border:2px solid #EBE3F8;border-radius:14px;padding:11px 14px;font-family:'Cairo',sans-serif;font-size:15px;color:#1E1240;background:#fff;outline:none;transition:border-color .2s;}
+.custom-inp:focus{border-color:#7C3AED;}
+.custom-inp::placeholder{color:#B0A0CC;}
+.custom-ok{background:#7C3AED;color:#fff;border:none;border-radius:14px;padding:11px 16px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:900;cursor:pointer;white-space:nowrap;}
+.custom-ok:active{background:#6D28D9;}
+.body-link{background:none;border:2px dashed #C8B8E8;border-radius:14px;width:100%;max-width:460px;padding:12px;text-align:center;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;color:#9070B8;cursor:pointer;}
+.body-link:active{background:rgba(120,80,200,.08);}
+.body-wrap{display:flex;flex-direction:column;align-items:center;gap:1.1rem;width:100%;}
+.body-fig{width:clamp(120px,35vw,160px);height:auto;}
+.zone{cursor:pointer;transition:filter .15s;}
+.zone.z-sel{filter:drop-shadow(0 0 7px rgba(124,58,237,.7));}
+.zone:active{opacity:.7;}
+.suggestions{width:100%;max-width:360px;background:#fff;border-radius:22px;padding:1.1rem;box-shadow:0 5px 22px rgba(80,40,160,.12);border:1.5px solid #EBE3F8;}
+.sug-title{font-size:13px;font-weight:700;color:#9070B8;margin-bottom:10px;text-align:center;}
+.sug-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.sug-btn{background:#F5F0FF;border:1.5px solid #D4C4F0;border-radius:50px;padding:8px 16px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;color:#1E1240;cursor:pointer;}
+.sug-btn:active{background:#E5D9FF;}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(9px,2.8vw,13px);width:100%;max-width:350px;margin-bottom:1.2rem;}
+.swatch{aspect-ratio:1;border-radius:50%;cursor:pointer;border:3px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.13);transition:transform .15s,border-color .15s,box-shadow .15s;}
+.swatch:active{transform:scale(.88);}
+.swatch.sel{border-color:#1E1240;box-shadow:0 0 0 3px rgba(30,18,64,.18),0 4px 16px rgba(0,0,0,.2);transform:scale(1.14);}
+.int-row{display:flex;gap:clamp(10px,3vw,16px);align-items:flex-end;justify-content:center;margin-bottom:1.2rem;}
+.int-item{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;}
+.int-circle{border-radius:50%;border:3px solid transparent;transition:transform .15s,border-color .15s,box-shadow .15s;}
+.int-circle.sel{border-color:rgba(30,18,64,.55);box-shadow:0 0 0 3px rgba(30,18,64,.14);transform:scale(1.1);}
+.int-lbl{font-size:11px;font-weight:700;color:#9070B8;text-align:center;line-height:1.3;max-width:60px;white-space:pre-line;}
+.main-btn{background:linear-gradient(135deg,#F4855A,#7C3AED);color:#fff;border:none;border-radius:50px;width:100%;max-width:300px;padding:15px;font-family:'Cairo',sans-serif;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 22px rgba(124,58,237,.32);transition:transform .1s,opacity .2s;margin-top:auto;}
+.main-btn:active{transform:scale(.97);}
+.main-btn:disabled{opacity:.38;cursor:default;}
+.soft-btn{background:#F5F0FF;color:#7C3AED;border:2px solid #D4C4F0;border-radius:50px;width:100%;max-width:300px;padding:13px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;cursor:pointer;}
+.soft-btn:active{background:#E5D9FF;}
+.ghost-btn{background:none;border:2px solid #D4C4F0;border-radius:50px;padding:11px 28px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;color:#7C3AED;cursor:pointer;}
+.ghost-btn:active{background:#F5F0FF;}
+.state-card{background:#fff;border-radius:26px;padding:1.5rem;width:100%;max-width:380px;box-shadow:0 6px 26px rgba(80,40,160,.12);border:1.5px solid #EBE3F8;display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:1.5rem;}
+.blob-anim{width:84px;height:84px;border-radius:50%;animation:bob 3s ease-in-out infinite;transition:background .4s;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.state-name{font-family:'Cairo',sans-serif;font-size:clamp(26px,7.5vw,34px);font-weight:900;color:#1E1240;text-align:center;}
+.int-dots{display:flex;gap:7px;align-items:center;}
+.dot{width:13px;height:13px;border-radius:50%;border:2px solid #ccc;}
+.dot.on{border-color:transparent;}
+.bridge-q{font-family:'Cairo',sans-serif;font-size:clamp(18px,5.5vw,24px);font-weight:900;color:#1E1240;text-align:center;margin-bottom:1.1rem;}
+.bridge-btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px;}
+.step-lbl{font-size:12px;font-weight:700;color:#9070B8;letter-spacing:1px;margin-bottom:10px;text-align:center;}
+.step-block{width:100%;max-width:460px;margin-top:.9rem;}
+.reveal{animation:screen-in .3s ease;}
+.journey-card{background:#fff;border-radius:26px;padding:1.4rem;width:100%;max-width:380px;box-shadow:0 6px 26px rgba(80,40,160,.12);border:1.5px solid #EBE3F8;margin-bottom:1rem;}
+.j-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #F0E8FA;}
+.j-row:last-child{border-bottom:none;}
+.j-blob{width:54px;height:54px;border-radius:50%;flex-shrink:0;}
+.j-info{flex:1;}
+.j-lbl{font-size:11px;font-weight:700;color:#9070B8;letter-spacing:.5px;margin-bottom:2px;}
+.j-name{font-family:'Cairo',sans-serif;font-size:22px;font-weight:900;color:#1E1240;}
+.j-dots{display:flex;gap:4px;margin-top:4px;}
+.j-dot{width:11px;height:11px;border-radius:50%;border:2px solid #ddd;}
+.j-dot.on{border-color:transparent;}
+.j-arrow{text-align:center;font-size:20px;color:#C4B4E0;padding:5px 0;border-bottom:1px solid #F0E8FA;}
+.tip-box{background:linear-gradient(135deg,#FFF4F0 0%,#F5EEFF 100%);border-radius:22px;padding:1.3rem;border:1.5px solid #EBE3F8;width:100%;max-width:380px;margin-bottom:1.1rem;}
+.tip-hdr{font-size:11px;font-weight:700;color:#9070B8;letter-spacing:1px;margin-bottom:8px;}
+.tip-txt{font-size:clamp(15px,4.2vw,17px);color:#1E1240;line-height:1.75;}
+.tip-steps{margin-top:10px;display:flex;flex-direction:column;gap:8px;}
+.tip-step{display:flex;align-items:flex-start;gap:10px;}
+.tip-step-num{background:#7C3AED;color:#fff;border-radius:50%;width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;margin-top:2px;}
+.tip-step-txt{font-size:clamp(14px,3.9vw,16px);color:#1E1240;line-height:1.55;}
+.tip-closer{margin-top:10px;padding-top:10px;border-top:1px solid rgba(124,58,237,.12);font-size:clamp(13px,3.6vw,15px);color:#7C3AED;line-height:1.5;font-style:italic;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div id="prog-bar"><div id="prog-fill" style="width:16%"></div></div>
+  <div id="root"></div>
+</div>
+<script>
+(function(){
+
+var EMOTIONS=[
+  {id:'happy',    name:'سعيد/ة',    emoji:'😊', cat:'happy',    col:'#FFD700'},
+  {id:'excited',  name:'متحمس/ة',   emoji:'⚡', cat:'excited',  col:'#FF8C00'},
+  {id:'loving',   name:'محب/ة',     emoji:'💕', cat:'loving',   col:'#FF69B4'},
+  {id:'calm',     name:'هادئ/ة',    emoji:'😌', cat:'calm',     col:'#70C3E8'},
+  {id:'proud',    name:'فخور/ة',    emoji:'🦁', cat:'proud',    col:'#FFC93C'},
+  {id:'curious',  name:'فضولي/ة',   emoji:'🔍', cat:'curious',  col:'#A78BFA'},
+  {id:'sad',      name:'حزين/ة',    emoji:'😢', cat:'sad',      col:'#6EA8D4'},
+  {id:'angry',    name:'غاضب/ة',    emoji:'😤', cat:'angry',    col:'#EF4444'},
+  {id:'scared',   name:'خائف/ة',    emoji:'😨', cat:'scared',   col:'#8B5CF6'},
+  {id:'lonely',   name:'وحيد/ة',    emoji:'🌙', cat:'lonely',   col:'#64748B'},
+  {id:'confused', name:'مرتبك/ة',   emoji:'🌀', cat:'confused', col:'#94A3B8'},
+  {id:'tired',    name:'متعب/ة',    emoji:'😴', cat:'tired',    col:'#BDBDBD'},
+];
+
+var COLORS=[
+  '#FF4444','#FF6B35','#FF9500','#FFD700','#FFF176',
+  '#A5D6A7','#4DB6AC','#4FC3F7','#5E97F6','#7986CB',
+  '#F48FB1','#FFCC80','#CE93D8','#B0BEC5','#8C6D73',
+  '#E91E63','#1565C0','#2E7D32','#6A1B9A','#37474F',
+];
+var INT_LABELS=['بالكاد','قليلاً','هكذا\nهكذا','بقوة','بقوة\nجداً'];
+var BODY_ZONES={
+  head:     {label:'رأس',       emos:['مرتبك/ة','غاضب/ة','متوتر/ة']},
+  chest:    {label:'صدر/قلب',   emos:['حزين/ة','محب/ة','خائف/ة']},
+  stomach:  {label:'بطن',       emos:['خائف/ة','متحمس/ة','قلق/ة']},
+  shoulders:{label:'أكتاف',     emos:['متعب/ة','غاضب/ة','متوتر/ة']},
+  legs:     {label:'أرجل',      emos:['متعب/ة','متحمس/ة','هادئ/ة']},
+};
+
+/* ── TIP ENGINE (Arabic) ── */
+var T={
+
+'angry→calm':{
+  hi:{
+    intro:'غضب بهذه الشدة لا يهدأ بالتنفس — يحتاج الجسم لتفريغ الطاقة أولاً.',
+    steps:['أمسك/ي وسادة وأخرج/ي صرخة في داخلها خمس ثوانٍ، أو هز/ي يديك بقوة.','بعد أن يهدأ الجسم قليلاً — اجلس/ي، ضع/ي يديك على ركبتيك، وازفر/ي ببطء مرتين.','اسأل/ي نفسك: "من ماذا يحاول غضبي حمايتي؟"'],
+    closer_hi:'للوصول إلى الهدوء العميق — لا تتعجل/ي. أعطِ/ي الجسم دقائق إضافية بعد خروج الطاقة.',
+    closer_lo:'حتى القليل من الهدوء هو انتصار بعد مثل هذا الغضب.',
+  },
+  mid:{
+    intro:'غضبك محسوس — يمكننا العمل معه:',
+    steps:['توقف/ي لحظة ولاحظ/ي: أين الغضب في جسمك؟ حرارة؟ توتر؟','اسأل/ي: "ماذا أزعجني؟" — أعطِ/ي الغضب اسماً.','اختر/ي: الحديث عنه، الكتابة، أو التحرك — ما الذي يبدو صحيحاً الآن؟'],
+    closer_hi:'للهدوء العميق — أنهِ/ي بزفرات طويلة حتى يشعر الجسم بثقل وراحة.',
+    closer_lo:'حتى تحرير صغير للتوتر سيمنحك الهدوء الذي تبحث عنه.',
+  },
+  lo:{
+    intro:'هناك شرارة صغيرة من الغضب — يستحق الانتباه الآن:',
+    steps:['اسأل/ي: "ما الذي أزعجني قليلاً؟" — حتى الشيء الصغير.','اكتب/ي جملة واحدة عن ذلك.','قرر/ي: هل هذا شيء يجب معالجته، أم يمكن تركه والمضي؟'],
+    closer_hi:'',
+    closer_lo:'',
+  },
+},
+
+'angry→happy':{
+  hi:{
+    intro:'من غضب شديد إلى سعادة — هذه قفزة كبيرة. الجسم يحتاج للتحرك أولاً:',
+    steps:['اخرج/ي لركض قصير، صعود درج، قفز — الغضب يجب أن يخرج عبر الجسم.','حين تشعر/ين بالخواء قليلاً — اشرب/ي ماءً بارداً واجلس/ي لحظة.','فكر/ي في شيء مضحك أو ممتع — حتى ذكرى صغيرة.'],
+    closer_hi:'للسعادة الكبيرة من غضب عظيم — تحتاج وقتاً. ربما اليوم تصل للسعادة المتوسطة، وتكبر غداً.',
+    closer_lo:'حتى ابتسامة صغيرة بعد مثل هذا الغضب هي نجاح.',
+  },
+  mid:{
+    intro:'غضبك ليس ضخماً — يمكن توجيهه نحو السعادة:',
+    steps:['ازفر/ي مرة طويلة — وتوقف/ي عن التفكير في سبب الغضب.','اختر/ي الآن فعلاً صغيراً يُسعد: أغنية، حديث، طعام، نزهة قصيرة.','قل/ي لنفسك: "حافظت على الغضب. الآن أختار شيئاً آخر."'],
+    closer_hi:'للسعادة الكبيرة — أضف/ي أشخاصاً: السعادة تتضاعف مع الآخرين.',
+    closer_lo:'حتى ابتسامة خفيفة هي سعادة. لا تحتاج أكثر من ذلك.',
+  },
+  lo:{
+    intro:'غضب قليل وتريد/ين سعادة — الأمر سهل نسبياً:',
+    steps:['حرر/ي الغضب الصغير بزفرة واحدة.','اختر/ي شيئاً ممتعاً صغيراً وافعله/ي الآن.',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+},
+
+'sad→happy':{
+  hi:{
+    intro:'الحزن العميق لا "يقفز" للسعادة — لكن يمكن التحرك ببطء:',
+    steps:['لا تتعجل/ي. أولاً — أعطِ/ي نفسك الإذن بالبكاء إن احتجت/ي، وعدمه إن لم تحتج/ي.','اختر/ي شيئاً صغيراً وآمناً يبدو "مقبولاً": بطانية دافئة، أغنية قديمة، شاي.','حين تشعر/ين بتحسن قليلاً — أضف/ي خطوة صغيرة. لا تطلب/ي من الشعور القفز.'],
+    closer_hi:'للسعادة الكبيرة جداً — ربما ليس اليوم. لكن كل خطوة صغيرة بهذا الاتجاه تستحق.',
+    closer_lo:'حتى أن تشعر/ي بتخفيف قليل هو سعادة. لا تحتاج أكثر.',
+  },
+  mid:{
+    intro:'حزن متوسط — هناك مجال للتحرك منه:',
+    steps:['اسأل/ي: "ماذا أسبّب حزني؟" — أعطِ/ه مكاناً، دون حكم.','اختر/ي فعلاً صغيراً يُسعد: كتاب، طعام، حديث مع من يحبك.','قل/ي لنفسك: "يُسمح لي بالسعادة أيضاً. حتى الآن."'],
+    closer_hi:'للسعادة الكبيرة — ادعُ/ي شخصاً للانضمام إليك. السعادة تتضاعف مع الآخرين.',
+    closer_lo:'السعادة الصغيرة تكفي. لا يجب أن تشعر/ي بالكثير.',
+  },
+  lo:{
+    intro:'حزن قليل وتريد/ين التحرك للسعادة. ليس بعيداً:',
+    steps:['اسأل/ي: "ما شيء صغير واحد يُسعدني؟" وافعله/ي.','شارك/ي شخصاً بسعادة صغيرة — حتى بمحادثة واحدة.',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+},
+
+'sad→calm':{
+  hi:{
+    intro:'الحزن العميق يطلب الحضور — لا الحل:',
+    steps:['لفّ/ي نفسك ببطانية ووسادة واجلس/ي — دون محاولة الإصلاح.','ضع/ي يدك على قلبك وقل/ي: "أنا هنا مع نفسي، ولا أحكم."','لا تحاول/ي إيقاف الدموع — إنها تنظّف. دعها تمر.'],
+    closer_hi:'للهدوء العميق — بعد مرور الموجة، جرب/ي الاستلقاء والتنفس ببطء، بدون شاشات.',
+    closer_lo:'حتى لحظة هادئة صغيرة، لدقيقة، ستمنحك راحة.',
+  },
+  mid:{
+    intro:'حزن متوسط يطلب مكاناً:',
+    steps:['اجد/ي ركناً هادئاً واجلس/ي دقائق بدون شيء.','اكتب/ي جملة واحدة: "أنا حزين/ة لأن..." — بدون حكم.','اشعر/ي أن الحزن مقبول. لا داعي لتغييره الآن.'],
+    closer_hi:'للهدوء العميق — أضف/ي: 3 زفرات طويلة جداً، واجلس/ي حتى تشعر/ي بالثقل والراحة.',
+    closer_lo:'',
+  },
+  lo:{
+    intro:'قليل من الحزن وتريد/ين الهدوء — أنت/ِ تقريباً هناك:',
+    steps:['اجلس/ي لحظة في صمت وانتبه/ي لتنفسك.','قل/ي: "لا بأس بالشعور هكذا."',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+},
+
+'scared→calm':{
+  hi:{
+    intro:'الخوف الشديد يحرك الجسم كله. الخطوة الأولى — تذكر أنك بأمان:',
+    steps:['ضع/ي باطن قدمَيك مسطحاً على الأرض واضغط/ي — اشعر/ي بالأرض تحتك.','انظر/ي وصف بصوت: "أرى... (غرفة، جدار، مصباح). أنا هنا."','ازفر/ي ببطء مرتين — شهيق 4 ثوانٍ، زفير 6 ثوانٍ.'],
+    closer_hi:'للهدوء العميق — بعد انحسار الموجة، غطّ/ي نفسك واجلس/ي في صمت 5 دقائق.',
+    closer_lo:'حتى تخفيف صغير للخوف هو نجاح.',
+  },
+  mid:{
+    intro:'خوفك محسوس — يمكن تهدئته:',
+    steps:['اسأل/ي نفسك: "هل أنا في خطر حقيقي الآن؟ أم هذه فكرة؟"','انظر/ي إلى 5 أشياء تراها — هذا يعيدك للحظة الحاضرة.','قل/ي: "الخوف جاء ليحميني. سمعته."'],
+    closer_hi:'للهدوء العميق — خذ/ي بطانية، اجلس/ي، وتنفس/ي ببطء حتى تشعر/ي بالثقل.',
+    closer_lo:'',
+  },
+  lo:{
+    intro:'خوف قليل — يمكن هبوطه بسرعة:',
+    steps:['انتبه/ي: من أين جاء الخوف؟ هل يتعلق بشيء حقيقي؟','قل/ي لنفسك: "أنا بخير الآن."',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+},
+
+'lonely→happy':{
+  hi:{
+    intro:'الوحدة الشديدة مؤلمة فعلاً. هذا الألم حقيقي — وهناك ما يمكن فعله:',
+    steps:['أرسل/ي رسالة لشخص لم تتحدث معه منذ فترة: "فكرت فيك" — هذا يكفي.','إذا لم تُرد التواصل الآن — اذهب/ي لمكان فيه أناس: كافيتيريا، حديقة، شارع.','افعل/ي شيئاً تحب/ين القيام به، حتى لو وحدك/ِ — الوحدة تُحتمل أكثر حين نشتغل بشيء جيد.'],
+    closer_hi:'للسعادة الكبيرة من الوحدة — تحتاج تواصلاً. خطط/ي للقاء مع شخص ما، قريباً.',
+    closer_lo:'حتى أن تكون/ي أقل وحدة هو سعادة.',
+  },
+  mid:{
+    intro:'تشعر/ين بالوحدة — يمكن التحرك للسعادة:',
+    steps:['اختر/ي: إرسال رسالة لشخص، مشاهدة فيديو مضحك، أو الخروج قليلاً.','افعل/ي شيئاً أنت/ِ جيد/ة فيه — النجاح يدفئ.','قل/ي لنفسك: "أحياناً وحيد/ة، ولدي ما أعطيه لنفسي."'],
+    closer_hi:'',
+    closer_lo:'',
+  },
+  lo:{
+    intro:'',
+    steps:['أرسل/ي رسالة قصيرة لشخص ما.','افعل/ي شيئاً ممتعاً بمفردك.',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+},
+
+'confused→calm':{
+  hi:{
+    intro:'فوضى كبيرة في الرأس تطلب مكاناً للخروج — لا مزيداً من التفكير:',
+    steps:['خذ/ي ورقة وقلماً واكتب/ي كل شيء، بلا ترتيب، بلا قواعد — كل ما يدور في ذهنك.','حين تنتهي/ي — أدِّر/ي دائرة حول الشيء الأهم لك الآن.','ضع/ي باقي الورقة جانباً واشتغل/ي فقط بما دوّرت عليه.'],
+    closer_hi:'للهدوء العميق — بعد الكتابة، خذ/ي استراحة 10 دقائق بدون شاشات. العقل يرتب نفسه.',
+    closer_lo:'حتى أن تكون/ي أقل ارتباكاً — هذا شعور جيد.',
+  },
+  mid:{
+    intro:'',
+    steps:['اكتب/ي الفوضى — ثم اختر/ي شيئاً واحداً للتفكير فيه.','اترك/ي الباقي ينتظر.',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+  lo:{
+    intro:'',
+    steps:['اسأل/ي: "ما الشيء الواحد الذي أجهله أكثر؟"','جرب/ي إيجاد إجابة واحدة له.',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+},
+
+'tired→calm':{
+  hi:{
+    intro:'التعب العميق يقول بوضوح: "أحتاج راحة." لا تحاول/ي الاستمرار:',
+    steps:['استلقِ/ي — حقاً، الآن. 10 دقائق بدون شاشة.','تنفس/ي ببطء وعمق — كأن جسمك ينام ببطء.','قل/ي: "يحق لي الراحة. لا أحتاج لفعل أي شيء الآن."'],
+    closer_hi:'للهدوء العميق من التعب — النوم فقط يحقق ذلك. إذا أمكن — نم/ي.',
+    closer_lo:'حتى التوقف لبضع دقائق سيريحك.',
+  },
+  mid:{
+    intro:'',
+    steps:['توقف/ي عما تفعل/ين واجلس/ي 5 دقائق.','تنفس/ي ببطء.',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+  lo:{
+    intro:'',
+    steps:['اجلس/ي لحظة وتنفس/ي.','',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+},
+
+'calm→happy':{
+  hi:{
+    intro:'من هذا الهدوء — هناك مجال جميل للسعادة:',
+    steps:['اسأل/ي نفسك: "ما شيء صغير واحد سيُسعدني اليوم؟"','افعله/ي — الآن، بلا تأجيل.','شارك/ي شخصاً — السعادة تتضاعف حين نشاركها.'],
+    closer_hi:'للسعادة الكبيرة — أضف/ي أشخاصاً ونشاطاً مشتركاً. لا توجد سعادة كبيرة وحيدة.',
+    closer_lo:'',
+  },
+  mid:{
+    intro:'',
+    steps:['ابتسم/ي لنفسك — بتعمد.','اختر/ي فعلاً صغيراً يُسعد.',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+  lo:{
+    intro:'',
+    steps:['انتبه/ي لشيء جيد واحد لديك الآن.','',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+},
+
+'happy→calm':{
+  hi:{
+    intro:'سعادة كبيرة وتريد/ين الهدوء — جميل جداً:',
+    steps:['اجد/ي ركناً هادئاً وفقط أشعر/ي بالسعادة من الداخل، دون أن تفعل/ي شيئاً.','اكتب/ي 3 أشياء أسعدتك — هكذا تبقى السعادة.','أشعر/ي بالامتنان — على هذه اللحظة الجميلة.'],
+    closer_hi:'',
+    closer_lo:'',
+  },
+  mid:{
+    intro:'',
+    steps:['اجلس/ي في صمت وأشعر/ي بالسعادة من الداخل.','',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+  lo:{
+    intro:'',
+    steps:['خذ/ي نفساً ودع/ي الهدوء يدخل.','',''],
+    closer_hi:'',
+    closer_lo:'',
+  },
+},
+
+};
+
+var FB={
+  hi_neg_calm:{intro:'حين يكون الشعور شديداً جداً — الجسم يحتاج تفريغاً قبل الهدوء:',steps:['دع/ي الجسم يتحرك — اقفز/ي، ازفر/ي بقوة.','ثم اجلس/ي وعندها فقط — انتبه/ي للتنفس.','اسأل/ي: "ماذا أحتاج الآن؟"']},
+  hi_neg_pos:{intro:'من شعور ثقيل لشعور إيجابي — ببطء شيئاً فشيئاً:',steps:['أولاً أعطِ/ي الشعور مكانه — لا تتعجل/ي لاستبداله.','اختر/ي خطوة صغيرة نحو ما تريد/ين.','اشعر/ي أن كل خطوة صغيرة هي نجاح.']},
+  same:{intro:'شعورك في الاتجاه الصحيح — هيا نعززه:',steps:['اسأل/ي: ماذا أسبّب هذا الشعور؟ أعطِ/ه مكانه.','فكر/ي: كيف يمكنني أن أكون أكثر في هذا الشعور؟','شاركه مع شخص ما.']},
+  def:{intro:'كل شعور هو معلومة — يستحق الانتباه:',steps:['خذ/ي لحظة لتلاحظ/ي أين الشعور في جسمك.','اسأل/ي: "ماذا يريد هذا الشعور أن أعرف؟"','اختر/ي فعلاً صغيراً واحداً يقربك من حيث تريد/ين.']},
+};
+
+function band(n){return n>=4?'hi':n>=2?'mid':'lo';}
+
+function getTip(fromEmo,toEmo,fromInt,desInt){
+  if(!toEmo){
+    var noTarget={
+      hi:{intro:'لاحظت شعوراً قوياً لديك — هذه جرأة حقيقية. أحياناً الأهم هو إعطاؤه مكاناً:',steps:['اسأل/ي: "أين في جسمي أشعر بهذا؟"','دع/ي الشعور يكون — دون محاولة تغييره.','قل/ي: "هذا الشعور مقبول."']},
+      mid:{intro:'لاحظت شعورك — هذه خطوة:',steps:['اسأل/ي: "ماذا يريد هذا الشعور أن يقول لي؟"','اكتب/ي جملة واحدة عن ذلك.','']},
+      lo:{intro:'',steps:['انتبه/ي لهذا الشعور الصغير — إنه جاء لسبب.','','']}
+    };
+    return noTarget[band(fromInt||3)];
+  }
+
+  var fid=fromEmo?fromEmo.id:'';
+  var tid=toEmo?toEmo.id:'';
+  var key=fid+'→'+tid;
+  var b=band(fromInt||3);
+
+  var tipSet=T[key];
+  var t=tipSet?tipSet[b]:null;
+
+  if(!t){
+    var negCats=['angry','sad','scared','lonely','confused','tired'];
+    var fc=fromEmo?fromEmo.cat:'';
+    var tc=toEmo?toEmo.cat:'';
+    if(fc===tc)t=FB.same;
+    else if(negCats.indexOf(fc)>-1&&tc==='calm'&&b==='hi')t=FB.hi_neg_calm;
+    else if(negCats.indexOf(fc)>-1&&negCats.indexOf(tc)<0&&b==='hi')t=FB.hi_neg_pos;
+    else t=FB.def;
+  }
+
+  var out={intro:t.intro,steps:t.steps.filter(function(s){return s;}),closer:''};
+  if(desInt>=4&&t.closer_hi)out.closer=t.closer_hi;
+  else if(desInt<=2&&t.closer_lo)out.closer=t.closer_lo;
+  return out;
+}
+
+function h2hsl(hex){
+  var r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
+  var mx=Math.max(r,g,b),mn=Math.min(r,g,b),h,s,l=(mx+mn)/2;
+  if(mx===mn){h=s=0;}else{var d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);switch(mx){case r:h=((g-b)/d+(g<b?6:0))/6;break;case g:h=((b-r)/d+2)/6;break;case b:h=((r-g)/d+4)/6;break;}}
+  return[Math.round(h*360),Math.round(s*100),Math.round(l*100)];
+}
+function hsl2h(h,s,l){
+  s/=100;l/=100;var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;
+  if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+  var t=function(n){return Math.round((n+m)*255).toString(16).padStart(2,'0');};
+  return'#'+t(r)+t(g)+t(b);
+}
+function iCol(hex,lvl){var hs=h2hsl(hex);return hsl2h(hs[0],Math.min(hs[1]+12,100),[88,75,60,46,34][lvl-1]);}
+
+var S={curEmo:null,curColor:null,curInt:null,desEmo:null,desColor:null,desInt:null,wantsChange:null,bodyZone:null};
+var navHistory=[];
+var PROG={'s-emo':16,'s-body':30,'s-color':46,'s-int':62,'s-bridge':75,'s-desired':88,'s-tip':100};
+
+function show(id,push){
+  if(push!==false)navHistory.push(id);
+  document.getElementById('prog-fill').style.width=(PROG[id]||50)+'%';
+  document.getElementById('root').innerHTML=render(id);
+  bind(id);window.scrollTo(0,0);
+}
+function goBack(){navHistory.pop();var prev=navHistory.pop()||'s-emo';show(prev,false);}
+
+function render(id){
+  if(id==='s-emo')    return rEmo();
+  if(id==='s-body')   return rBody();
+  if(id==='s-color')  return rColor();
+  if(id==='s-int')    return rInt();
+  if(id==='s-bridge') return rBridge();
+  if(id==='s-desired')return rDesired();
+  if(id==='s-tip')    return rTip();
+  return'';
+}
+
+function rEmo(){
+  var btns=EMOTIONS.map(function(e){return'<div class="emo-btn" data-eid="'+e.id+'"><span class="emo-icon">'+e.emoji+'</span><span class="emo-lbl">'+e.name+'</span></div>';}).join('');
+  return'<div class="screen"><div class="title">ماذا تشعر/ين الآن؟ 🎨</div><div class="sub">اختر/ي الشعور الأقرب إليك</div><div class="emo-grid">'+btns+'</div><div class="custom-row"><input class="custom-inp" id="ci" type="text" placeholder="اكتب/ي شعوراً آخر..." maxlength="20"><button class="custom-ok" id="cok">✓</button></div><button class="body-link" id="body-lnk">🖐 لا أعلم — هيا نكتشف عبر الجسم</button></div>';
+}
+
+function rBody(){
+  var selZ=S.bodyZone||'';
+  var svg='<svg class="body-fig" viewBox="0 0 120 270" xmlns="http://www.w3.org/2000/svg">'+
+    '<g class="zone'+(selZ==='head'?' z-sel':'')+'" data-zone="head"><ellipse cx="60" cy="36" rx="28" ry="32" fill="'+(selZ==='head'?'#C4B5FD':'#F5E6C8')+'" stroke="'+(selZ==='head'?'#7C3AED':'#D4B896')+'" stroke-width="1.5"/></g>'+
+    '<circle cx="52" cy="32" r="3.5" fill="#5A3E28" opacity=".55"/><circle cx="68" cy="32" r="3.5" fill="#5A3E28" opacity=".55"/>'+
+    '<path d="M52 46 Q60 53 68 46" fill="none" stroke="#5A3E28" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>'+
+    '<rect x="53" y="66" width="14" height="12" rx="6" fill="#F0D8B0" opacity=".6"/>'+
+    '<g class="zone'+(selZ==='shoulders'?' z-sel':'')+'" data-zone="shoulders"><ellipse cx="20" cy="92" rx="18" ry="10" fill="'+(selZ==='shoulders'?'#C4B5FD':'#F5E0B8')+'" stroke="'+(selZ==='shoulders'?'#7C3AED':'#D4B896')+'" stroke-width="1.2"/><ellipse cx="100" cy="92" rx="18" ry="10" fill="'+(selZ==='shoulders'?'#C4B5FD':'#F5E0B8')+'" stroke="'+(selZ==='shoulders'?'#7C3AED':'#D4B896')+'" stroke-width="1.2"/></g>'+
+    '<g class="zone'+(selZ==='chest'?' z-sel':'')+'" data-zone="chest"><ellipse cx="60" cy="110" rx="33" ry="26" fill="'+(selZ==='chest'?'#C4B5FD':'#F8EDD4')+'" stroke="'+(selZ==='chest'?'#7C3AED':'#D4B896')+'" stroke-width="1.5"/></g>'+
+    '<text x="60" y="115" text-anchor="middle" font-size="12" opacity=".4">♥</text>'+
+    '<g class="zone'+(selZ==='stomach'?' z-sel':'')+'" data-zone="stomach"><ellipse cx="60" cy="148" rx="27" ry="22" fill="'+(selZ==='stomach'?'#C4B5FD':'#FAF0D8')+'" stroke="'+(selZ==='stomach'?'#7C3AED':'#D4B896')+'" stroke-width="1.5"/></g>'+
+    '<text x="60" y="153" text-anchor="middle" font-size="11" opacity=".35">🦋</text>'+
+    '<ellipse cx="15" cy="140" rx="11" ry="26" fill="#F5E0B8" opacity=".7" transform="rotate(-5 15 140)"/><ellipse cx="105" cy="140" rx="11" ry="26" fill="#F5E0B8" opacity=".7" transform="rotate(5 105 140)"/>'+
+    '<g class="zone'+(selZ==='legs'?' z-sel':'')+'" data-zone="legs"><rect x="33" y="176" width="24" height="70" rx="12" fill="'+(selZ==='legs'?'#C4B5FD':'#F5E2B8')+'" stroke="'+(selZ==='legs'?'#7C3AED':'#D4B896')+'" stroke-width="1.5"/><rect x="63" y="176" width="24" height="70" rx="12" fill="'+(selZ==='legs'?'#C4B5FD':'#F5E2B8')+'" stroke="'+(selZ==='legs'?'#7C3AED':'#D4B896')+'" stroke-width="1.5"/></g>'+
+  '</svg>';
+  var sugg='';
+  if(selZ&&BODY_ZONES[selZ]){
+    var sbts=BODY_ZONES[selZ].emos.map(function(e){return'<button class="sug-btn" data-sn="'+e+'">'+e+'</button>';}).join('')+'<button class="sug-btn" data-sn="__other__">شيء آخر...</button>';
+    sugg='<div class="suggestions reveal"><div class="sug-title">حين تشعر هناك... ربما:</div><div class="sug-btns">'+sbts+'</div></div>';
+  }else{sugg='<div class="sub" style="margin:0">اضغط/ي على المنطقة التي تشعر بأكثر فيها</div>';}
+  return'<div class="screen"><div class="back-row"><button class="back-btn" id="bbtn">← رجوع</button></div><div class="title">أين تشعر؟ 🖐</div><div class="body-wrap">'+svg+sugg+'</div></div>';
+}
+
+function rColor(){
+  var sw=COLORS.map(function(c){return'<div class="swatch'+(S.curColor===c?' sel':'')+'" data-c="'+c+'" style="background:'+c+'"></div>';}).join('');
+  return'<div class="screen"><div class="back-row"><button class="back-btn" id="bbtn">← رجوع</button></div><div class="title">'+(S.curEmo?S.curEmo.emoji+' '+S.curEmo.name:'🎨')+'</div><div class="sub">أي لون يشبه هذا الشعور؟</div><div class="palette">'+sw+'</div><button class="main-btn" id="mbtn"'+(S.curColor?'':' disabled')+'>التالي ←</button></div>';
+}
+
+function rInt(){
+  var base=S.curColor||'#9B59B6';
+  var circles=[1,2,3,4,5].map(function(l){var c=iCol(base,l),sz=[32,42,52,60,68][l-1],sel=S.curInt===l;return'<div class="int-item" data-l="'+l+'"><div class="int-circle'+(sel?' sel':'')+'" style="width:'+sz+'px;height:'+sz+'px;background:'+c+';'+(sel?'border-color:rgba(30,18,64,.55);box-shadow:0 0 0 3px rgba(30,18,64,.14);':'')+'"></div><div class="int-lbl">'+INT_LABELS[l-1]+'</div></div>';}).join('');
+  return'<div class="screen"><div class="back-row"><button class="back-btn" id="bbtn">← رجوع</button></div><div class="title">كم هو قوي؟ 💫</div><div class="sub">'+(S.curEmo?S.curEmo.name:'')+' — اختر/ي الشدة</div><div class="int-row">'+circles+'</div><button class="main-btn" id="mbtn"'+(S.curInt?'':' disabled')+'>التالي ←</button></div>';
+}
+
+function rBridge(){
+  var base=S.curColor||'#888',blob=S.curInt?iCol(base,S.curInt):base;
+  var eName=S.curEmo?(S.curEmo.emoji+' '+S.curEmo.name):'?';
+  var dots=[1,2,3,4,5].map(function(i){var c=iCol(base,i),on=i<=(S.curInt||0);return'<div class="dot'+(on?' on':'')+'" style="'+(on?'background:'+c+';border-color:'+c:'')+'"></div>';}).join('');
+  return'<div class="screen"><div class="back-row"><button class="back-btn" id="bbtn">← رجوع</button></div><div class="state-card"><div class="blob-anim" style="background:'+blob+'"></div><div class="state-name">'+eName+'</div><div class="int-dots">'+dots+'</div></div><div class="bridge-q">هل تودّ/ين الوصول<br>لشعور آخر؟</div><div class="bridge-btns"><button class="main-btn" id="bridge-yes" style="margin-top:0">نعم، هيا نصل هناك 🌟</button><button class="soft-btn" id="bridge-no">لا، أنا بخير مع شعوري</button></div></div>';
+}
+
+function rDesired(){
+  var s1=!!S.desEmo,s2=!!S.desColor;
+  var ebts=EMOTIONS.map(function(e){var sel=S.desEmo&&S.desEmo.id===e.id;return'<div class="emo-btn'+(sel?' sel':'')+'" data-deid="'+e.id+'"><span class="emo-icon">'+e.emoji+'</span><span class="emo-lbl">'+e.name+'</span></div>';}).join('');
+  var colorBlock='';
+  if(s1){var dsw=COLORS.map(function(c){return'<div class="swatch'+(S.desColor===c?' sel':'')+'" data-dc="'+c+'" style="background:'+c+'"></div>';}).join('');colorBlock='<div class="step-block reveal"><div class="step-lbl">أي لون أود الشعور به؟</div><div class="palette" style="margin-bottom:.3rem">'+dsw+'</div></div>';}
+  var intBlock='';
+  if(s1&&s2){var dbase=S.desColor||'#9B59B6';var dic=[1,2,3,4,5].map(function(l){var c=iCol(dbase,l),sz=[32,42,52,60,68][l-1],sel=S.desInt===l;return'<div class="int-item" data-dl="'+l+'"><div class="int-circle'+(sel?' sel':'')+'" style="width:'+sz+'px;height:'+sz+'px;background:'+c+';'+(sel?'border-color:rgba(30,18,64,.55);box-shadow:0 0 0 3px rgba(30,18,64,.14);':'')+'"></div><div class="int-lbl">'+INT_LABELS[l-1]+'</div></div>';}).join('');intBlock='<div class="step-block reveal"><div class="step-lbl">كم بقوة؟</div><div class="int-row">'+dic+'</div></div>';}
+  var goBtn=(s1&&s2&&S.desInt)?'<button class="main-btn" id="mbtn">هيا نرى كيف! 🌱</button>':'';
+  return'<div class="screen"><div class="back-row"><button class="back-btn" id="bbtn">← رجوع</button></div><div class="title">أين أريد/ين الوصول؟ 🌟</div><div class="step-block"><div class="step-lbl">أي شعور أودّ الإحساس به؟</div><div class="emo-grid">'+ebts+'</div></div>'+colorBlock+intBlock+goBtn+'</div>';
+}
+
+function rTip(){
+  var fb=S.curColor||'#888',fblob=S.curInt?iCol(fb,S.curInt):fb;
+  var fn=S.curEmo?(S.curEmo.emoji+' '+S.curEmo.name):'?';
+  var fdots=[1,2,3,4,5].map(function(i){var c=iCol(fb,i),on=i<=(S.curInt||0);return'<div class="j-dot'+(on?' on':'')+'" style="'+(on?'background:'+c+';border-color:'+c:'')+'"></div>';}).join('');
+  var desSection='';
+  if(S.desEmo){var tb=S.desColor||'#888',tblob=S.desInt?iCol(tb,S.desInt):tb;var tn=S.desEmo.emoji+' '+S.desEmo.name;var tdots=[1,2,3,4,5].map(function(i){var c=iCol(tb,i),on=i<=(S.desInt||0);return'<div class="j-dot'+(on?' on':'')+'" style="'+(on?'background:'+c+';border-color:'+c:'')+'"></div>';}).join('');desSection='<div class="j-arrow">↓</div><div class="j-row"><div class="j-blob" style="background:'+tblob+'"></div><div class="j-info"><div class="j-lbl">أين أريد/ين الوصول</div><div class="j-name">'+tn+'</div><div class="j-dots">'+tdots+'</div></div></div>';}
+  var tip=getTip(S.curEmo,S.desEmo,S.curInt,S.desInt);
+  var stepsHtml='';
+  if(tip.steps&&tip.steps.length){stepsHtml='<div class="tip-steps">'+tip.steps.map(function(s,i){return'<div class="tip-step"><div class="tip-step-num">'+(i+1)+'</div><div class="tip-step-txt">'+s+'</div></div>';}).join('')+'</div>';}
+  var closerHtml=tip.closer?'<div class="tip-closer">'+tip.closer+'</div>':'';
+  return'<div class="screen"><div class="title">رحلتي 🌈</div><div class="journey-card"><div class="j-row"><div class="j-blob" style="background:'+fblob+'"></div><div class="j-info"><div class="j-lbl">أين أنا الآن</div><div class="j-name">'+fn+'</div><div class="j-dots">'+fdots+'</div></div></div>'+desSection+'</div><div class="tip-box"><div class="tip-hdr">💡 نصيحة صغيرة</div><div class="tip-txt">'+tip.intro+'</div>'+stepsHtml+closerHtml+'</div><button class="ghost-btn" id="restart">↺ أريد المحاولة مجدداً؟</button></div>';
+}
+
+function bind(id){
+  var bb=document.getElementById('bbtn');if(bb)bb.addEventListener('click',goBack);
+  if(id==='s-emo'){
+    document.querySelectorAll('[data-eid]').forEach(function(b){b.addEventListener('click',function(){var e=EMOTIONS.filter(function(x){return x.id===b.getAttribute('data-eid');})[0];S.curEmo=e;S.curColor=e.col;show('s-color');});});
+    var ci=document.getElementById('ci'),cok=document.getElementById('cok');
+    function doCustom(){var v=ci.value.trim();if(!v)return;S.curEmo={id:'custom',name:v,emoji:'✨',cat:'default',col:'#A78BFA'};S.curColor=null;show('s-color');}
+    cok.addEventListener('click',doCustom);ci.addEventListener('keydown',function(e){if(e.key==='Enter')doCustom();});
+    document.getElementById('body-lnk').addEventListener('click',function(){S.bodyZone=null;show('s-body');});
+  }
+  if(id==='s-body'){
+    document.querySelectorAll('.zone').forEach(function(z){z.addEventListener('click',function(){S.bodyZone=z.getAttribute('data-zone');show('s-body');});});
+    document.querySelectorAll('[data-sn]').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-sn');if(n==='__other__'){S.bodyZone=null;show('s-emo');return;}var e=EMOTIONS.filter(function(x){return x.name===n;})[0];S.curEmo=e||{id:'custom',name:n,emoji:'✨',cat:'default',col:'#A78BFA'};S.curColor=S.curEmo.col||'#A78BFA';show('s-color');});});
+  }
+  if(id==='s-color'){
+    document.querySelectorAll('[data-c]').forEach(function(s){s.addEventListener('click',function(){S.curColor=s.getAttribute('data-c');show('s-color');});});
+    var mb=document.getElementById('mbtn');if(mb)mb.addEventListener('click',function(){show('s-int');});
+  }
+  if(id==='s-int'){
+    document.querySelectorAll('[data-l]').forEach(function(i){i.addEventListener('click',function(){S.curInt=parseInt(i.getAttribute('data-l'));show('s-int');});});
+    var mb=document.getElementById('mbtn');if(mb)mb.addEventListener('click',function(){show('s-bridge');});
+  }
+  if(id==='s-bridge'){
+    document.getElementById('bridge-yes').addEventListener('click',function(){S.wantsChange=true;show('s-desired');});
+    document.getElementById('bridge-no').addEventListener('click',function(){S.wantsChange=false;S.desEmo=null;S.desColor=null;S.desInt=null;show('s-tip');});
+  }
+  if(id==='s-desired'){
+    document.querySelectorAll('[data-deid]').forEach(function(b){b.addEventListener('click',function(){var e=EMOTIONS.filter(function(x){return x.id===b.getAttribute('data-deid');})[0];S.desEmo=e;S.desColor=e.col;S.desInt=null;show('s-desired');});});
+    document.querySelectorAll('[data-dc]').forEach(function(s){s.addEventListener('click',function(){S.desColor=s.getAttribute('data-dc');show('s-desired');});});
+    document.querySelectorAll('[data-dl]').forEach(function(i){i.addEventListener('click',function(){S.desInt=parseInt(i.getAttribute('data-dl'));show('s-desired');});});
+    var mb=document.getElementById('mbtn');if(mb)mb.addEventListener('click',function(){show('s-tip');});
+  }
+  if(id==='s-tip'){document.getElementById('restart').addEventListener('click',function(){S={curEmo:null,curColor:null,curInt:null,desEmo:null,desColor:null,desInt:null,wantsChange:null,bodyZone:null};navHistory=[];show('s-emo');});}
+}
+
+function init(){navHistory=[];show('s-emo');}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+</body>
+</html>
